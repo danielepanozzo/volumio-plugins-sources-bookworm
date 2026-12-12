@@ -1,0 +1,12 @@
+Connected to 02:00:00:00:01:50 (on wlan0)
+	SSID: HomeNet
+	freq: 5745
+	RX: 2088324254 bytes (1539072 packets)
+	TX: 75730940 bytes (283985 packets)
+	signal: -73 dBm
+	rx bitrate: 65.0 MBit/s
+	tx bitrate: 58.5 MBit/s
+
+	bss flags:	short-slot-time
+	dtim period:	3
+	beacon int:	100

@@ -1,0 +1,35 @@
+{
+  "name": "wifi_preferred_ap",
+  "version": "1.0.0",
+  "description": "Keeps Volumio's Wi-Fi on a chosen access point (for example the main router of a mesh), with optional fallback to the other access points of the network.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "author": "danielepanozzo",
+  "license": "ISC",
+  "repository": "https://github.com/volumio/volumio-plugins-sources-bookworm",
+  "volumio_info": {
+    "prettyName": "Wi-Fi Preferred Access Point",
+    "icon": "fa-wifi",
+    "plugin_type": "system_controller",
+    "architectures": [
+      "armhf"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "details": "Choose which access point of a Wi-Fi network Volumio connects to, e.g. the main router instead of a mesh extender or the 5 GHz radio instead of the 2.4 GHz one. The choice is written to wpa_supplicant.conf as an entry locked to that access point, with an optional fallback entry for the other access points, and is applied again automatically whenever Volumio rewrites the file (saving Wi-Fi settings, updates). Disabling or uninstalling the plugin restores Volumio's own Wi-Fi settings.",
+    "changelog": "1.0.0: first version."
+  },
+  "engines": {
+    "node": ">=20",
+    "volumio": ">=4"
+  },
+  "dependencies": {
+    "kew": "0.7.0"
+  },
+  "devDependencies": {
+    "v-conf": "1.4.3"
+  }
+}

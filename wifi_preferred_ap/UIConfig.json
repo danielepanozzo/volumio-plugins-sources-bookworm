@@ -1,0 +1,126 @@
+{
+  "page": {
+    "label": "TRANSLATE.PLUGIN_NAME"
+  },
+  "sections": [
+    {
+      "id": "section_status",
+      "element": "section",
+      "label": "TRANSLATE.SECTION_STATUS",
+      "icon": "fa-wifi",
+      "content": [
+        {
+          "id": "status_connection",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.STATUS_CONNECTION_LABEL",
+          "value": ""
+        },
+        {
+          "id": "status_file",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.STATUS_FILE_LABEL",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "section_preference",
+      "element": "section",
+      "label": "TRANSLATE.SECTION_PREFERENCE",
+      "icon": "fa-star",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "system_controller/wifi_preferred_ap",
+        "method": "saveSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SAVE",
+        "data": [
+          "preferred_ap",
+          "fallback"
+        ]
+      },
+      "content": [
+        {
+          "id": "preferred_ap",
+          "element": "select",
+          "label": "TRANSLATE.PREFERRED_AP_LABEL",
+          "doc": "TRANSLATE.PREFERRED_AP_DOC",
+          "value": {
+            "value": "",
+            "label": "TRANSLATE.NO_PREFERENCE"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "TRANSLATE.NO_PREFERENCE"
+            }
+          ]
+        },
+        {
+          "id": "fallback",
+          "element": "switch",
+          "label": "TRANSLATE.FALLBACK_LABEL",
+          "doc": "TRANSLATE.FALLBACK_DOC",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "section_actions",
+      "element": "section",
+      "label": "TRANSLATE.SECTION_ACTIONS",
+      "icon": "fa-cogs",
+      "content": [
+        {
+          "id": "button_scan",
+          "element": "button",
+          "label": "TRANSLATE.BUTTON_SCAN",
+          "onClick": {
+            "type": "emit",
+            "message": "callMethod",
+            "data": {
+              "endpoint": "system_controller/wifi_preferred_ap",
+              "method": "rescan",
+              "data": ""
+            }
+          }
+        },
+        {
+          "id": "button_apply",
+          "element": "button",
+          "label": "TRANSLATE.BUTTON_APPLY",
+          "onClick": {
+            "type": "emit",
+            "message": "callMethod",
+            "data": {
+              "endpoint": "system_controller/wifi_preferred_ap",
+              "method": "applyNow",
+              "data": ""
+            }
+          }
+        },
+        {
+          "id": "button_restore",
+          "element": "button",
+          "label": "TRANSLATE.BUTTON_RESTORE",
+          "onClick": {
+            "type": "emit",
+            "message": "callMethod",
+            "data": {
+              "endpoint": "system_controller/wifi_preferred_ap",
+              "method": "restoreDefault",
+              "data": ""
+            },
+            "askForConfirm": {
+              "title": "TRANSLATE.CONFIRM_RESTORE_TITLE",
+              "message": "TRANSLATE.CONFIRM_RESTORE"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

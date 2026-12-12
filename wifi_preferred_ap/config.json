@@ -1,0 +1,14 @@
+{
+  "preferred_bssid": {
+    "type": "string",
+    "value": ""
+  },
+  "preferred_ssid": {
+    "type": "string",
+    "value": ""
+  },
+  "fallback": {
+    "type": "boolean",
+    "value": true
+  }
+}
